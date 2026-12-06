@@ -71,7 +71,7 @@ npm install
 npm run dev      # http://localhost:3000
 npm run build    # static site in ./out (host on GitHub Pages, Firebase, Netlify, Vercel)
 ```
-
+Currently the page is temporarily hosted on a Render page - https://gdg-9lff.onrender.com until we get a domain for the page
 ## Editing content (no code changes needed )
 
 The site currently ships with **sample entries** (events, projects, team, FAQ, about pillars), each marked
