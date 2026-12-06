@@ -31,8 +31,8 @@ You need **Node.js 20.9 or newer** (the LTS version is best) and **Git**.
 3. Get the code and install dependencies:
 
    ```powershell
-   git clone https://github.com/Dhillon027/GDG-Landing_page.git
-   cd GDG-Landing_page
+   git clone https://github.com/dragongirl22/GDG-Landing_page 2.git
+   cd GDG-Landing_page 2
    npm install
    ```
 
@@ -65,8 +65,8 @@ You need **Node.js 20.9 or newer** (the LTS version is best) and **Git**.
 ### macOS / Linux
 
 ```bash
-git clone https://github.com/Dhillon027/GDG-Landing_page.git
-cd GDG-Landing_page
+git clone https://github.com/dragongirl22/GDG-Landing_page 2.git
+cd GDG-Landing_page 2
 npm install
 npm run dev      # http://localhost:3000
 npm run build    # static site in ./out (host on GitHub Pages, Firebase, Netlify, Vercel)
