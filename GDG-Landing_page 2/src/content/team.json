@@ -1,0 +1,81 @@
+{
+  "title": "Meet the team",
+  "subtitle": "The people who make it happen",
+  "groups": [
+    {
+      "name": "Organizer",
+      "members": [
+        {
+          "id": "organizer",
+          "name": "Member Name",
+          "role": "Organizer",
+          "sample": true
+        }
+      ]
+    },
+    {
+      "name": "Core Team",
+      "members": [
+        {
+          "id": "tech-lead",
+          "name": "Member Name",
+          "role": "Role",
+          "sample": true
+        },
+        {
+          "id": "web-lead",
+          "name": "Member Name",
+          "role": "Role",
+          "sample": true
+        },
+        {
+          "id": "ai-lead",
+          "name": "Member Name",
+          "role": "Role",
+          "sample": true
+        },
+        {
+          "id": "android-lead",
+          "name": "Member Name",
+          "role": "Role",
+          "sample": true
+        },
+        {
+          "id": "cloud-lead",
+          "name": "Member Name",
+          "role": "Role",
+          "sample": true
+        },
+        {
+          "id": "design-lead",
+          "name": "Member Name",
+          "role": "Role",
+          "sample": true
+        },
+        {
+          "id": "events-lead",
+          "name": "Member Name",
+          "role": "Role",
+          "sample": true
+        },
+        {
+          "id": "outreach-lead",
+          "name": "Member Name",
+          "role": "Role",
+          "sample": true
+        }
+      ]
+    },
+    {
+      "name": "Faculty Advisor",
+      "members": [
+        {
+          "id": "faculty-advisor",
+          "name": "Member Name",
+          "role": "Faculty Advisor",
+          "sample": true
+        }
+      ]
+    }
+  ]
+}
