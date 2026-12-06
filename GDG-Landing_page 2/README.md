@@ -31,9 +31,9 @@ You need **Node.js 20.9 or newer** (the LTS version is best) and **Git**.
 3. Get the code and install dependencies:
 
    ```powershell
-  git clone https://github.com/Dhillon027/GDG-Landing_page.git
-  cd GDG-Landing_page
-  npm install
+   git clone https://github.com/Dhillon027/GDG-Landing_page.git
+   cd GDG-Landing_page
+   npm install
    ```
 
 4. Start the dev server, then open http://localhost:3000 in your browser (press `Ctrl + C` to stop):
