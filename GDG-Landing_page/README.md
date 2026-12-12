@@ -1,9 +1,20 @@
-# GDG on Campus: Chapter Landing Page 
+# GDG on Campus: Chapter Landing Page
 
 A fast, responsive, mobile-first landing page for a Google Developer Groups on Campus chapter.
-Built with **Next.js (App Router) + TypeScript + Tailwind CSS v4**, exported as static files.
+
+Built with **Next.js (App Router) + TypeScript + Tailwind CSS v4** and exported as static files for hosting on Render.
 
 Sections: Hero, About / What We Do, Events (Upcoming & Past), Projects, Team, FAQ, Footer / Socials.
+
+## Repository
+
+The source code is maintained in:
+
+- GitHub repository: https://github.com/dragongirl22/gdg
+- Application directory inside the repository: `GDG-Landing_page/`
+- Live website: https://gdg-9lff.onrender.com
+
+> Run the commands below from the `GDG-Landing_page` application directory.
 
 ## Quick start
 
@@ -28,128 +39,165 @@ You need **Node.js 20.9 or newer** (the LTS version is best) and **Git**.
    git --version
    ```
 
-3. Get the code and install dependencies:
+3. Clone the current repository and enter the application directory:
 
    ```powershell
-   git clone https://github.com/Dhillon027/GDG-Landing_page.git
-   cd GDG-Landing_page
+   git clone https://github.com/dragongirl22/gdg.git
+   cd gdg\GDG-Landing_page
    npm install
    ```
 
-4. Start the dev server, then open http://localhost:3000 in your browser (press `Ctrl + C` to stop):
+4. Start the development server, then open http://localhost:3000 in your browser (press `Ctrl + C` to stop):
 
    ```powershell
    npm run dev
    ```
 
-5. Build the production site (outputs static files to the `out` folder) and preview it locally:
+5. Build the production site (outputs static files to the `out` folder):
 
    ```powershell
    npm run build
-   npx serve out
    ```
 
-**Troubleshooting on Windows**
+   To preview the static export locally:
 
-- *"running scripts is disabled on this system"*: PowerShell is blocking `npm.ps1`. Run this once, then retry:
-
-  ```powershell
-  Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
-  ```
-
-  (Or use Command Prompt / `cmd` instead of PowerShell; the same commands work there.)
-- *"'node' is not recognized"*: close and reopen the terminal after installing Node.js.
-- *Port 3000 already in use*: run `npm run dev -- -p 3001` and open http://localhost:3001.
-- If `npm install` fails part-way, delete the `node_modules` folder (`Remove-Item -Recurse -Force node_modules`) and run `npm install` again.
+   ```powershell
+   npx serve out
+   ```
 
 ### macOS / Linux
 
 ```bash
-git clone https://github.com/Dhillon027/GDG-Landing_page.git
-cd GDG-Landing_page
+git clone https://github.com/dragongirl22/gdg.git
+cd gdg/GDG-Landing_page
 npm install
-npm run dev      # http://localhost:3000
-npm run build    # static site in ./out (host on GitHub Pages, Firebase, Netlify, Vercel)
+npm run dev       # http://localhost:3000
+npm run build     # creates the static site in ./out
+npx serve out     # optional local preview
 ```
 
-## Editing content (no code changes needed )
+## Working with Git and collaborating
 
-The site currently ships with **sample entries** (events, projects, team, FAQ, about pillars), each marked
-`"sample": true` in its JSON so it shows a yellow **Sample** label. Replace them with real entries (and drop
-the `sample` flag). If a section's list is empty, it shows a "coming soon" state instead.
-Clean copies of the format are in `content-examples/`.
+Do not delete and re-upload the repository whenever the website changes. Clone it once, make edits locally, and push commits.
 
-All text lives in `src/content/*.json`:
+Typical workflow:
+
+```bash
+git pull origin main
+# Make and test your changes
+git add .
+git commit -m "Describe your change"
+git push origin main
+```
+
+If you and another contributor are working at the same time, pull the latest changes before starting. For larger changes, use a feature branch and open a pull request.
+
+Render can automatically build and deploy new commits pushed to its connected branch when Auto-Deploy is enabled.
+
+## Editing content
+
+The site currently uses JSON files for its content. Each sample entry is marked with `"sample": true` so it shows a yellow **Sample** label. Replace sample entries with real entries and remove the `sample` flag. If a section's list is empty, it shows a "coming soon" state instead.
+
+Clean copies of the content formats are in `content-examples/`.
+
+All text currently lives in `src/content/*.json`:
 
 | File | What it controls |
 |---|---|
-| `site.json` | Chapter name, college, nav, hero text and stats, socials, footer |
-| `about.json` | "What we do" intro and the four pillars |
+| `site.json` | Chapter name, college, navigation, hero text and stats, socials, footer |
+| `about.json` | "What we do" introduction and the four pillars |
 | `events.json` | All events. Upcoming vs past is decided by date automatically |
-| `projects.json` | Project cards (tags, repo link, live demo, optional image) |
+| `projects.json` | Project cards (tags, repository link, live demo, optional image) |
 | `team.json` | Team groups and members (add `"photo": "/team/name.jpg"` and put the image in `public/team/`) |
 | `faq.json` | Questions and answers |
 
-Events: use ISO dates with timezone, e.g. `"2027-01-23T10:00:00+05:30"`. Because the site is static,
-rebuild after an event ends (or schedule a daily rebuild in CI) to move it into "Past events".
+For events, use ISO dates with timezone, e.g. `"2027-01-23T10:00:00+05:30"`. Because the site is statically generated, rebuild after an event ends (or schedule a rebuild) to move it into "Past events".
 
 ## Project structure
 
-```
-src/
-  app/                 layout (navbar, footer, fonts, SEO) and the home page
-  components/
-    ui/                reusable building blocks: Section, Container, Button, Tag, Avatar, Logo, SocialLinks
-    sections/          one component per landing page section
-  config/
-    sections.ts        order and on/off switch for each section
-    features.ts        feature flags for Newsletter, Blog, Member Portal
-  content/             JSON content (the "CMS")
-  features/            planned add-ons (newsletter signup is stubbed here)
-  lib/content.ts       the only place that reads content. Swap to a CMS here
-  types/content.ts     content types shared by JSON and any future CMS
+```text
+GDG-Landing_page/
+  src/
+    app/                 layout, navigation, footer, fonts, SEO and home page
+    components/
+      ui/                reusable building blocks
+      sections/          one component per landing page section
+    config/
+      sections.ts        order and on/off switch for each section
+      features.ts        feature flags for Newsletter, Blog, Member Portal
+    content/              JSON content
+    features/             planned add-ons
+    lib/content.ts        central content access layer
+    types/content.ts      shared content types
+  public/
+  content-examples/
+  next.config.ts
+  package.json
 ```
 
 ## Brand
 
-Dark theme. Colors are defined once as Tailwind theme tokens in `src/app/globals.css`
-(Google Blue `#4285F4`, Red `#EA4335`, Yellow `#FBBC04`, Green `#34A853` on a near-black base).
-Change `--color-bg`, `--color-surface` and `--color-card` there to adjust the darkness.
-Typography is Google Sans via `next/font`. Replace the placeholder bracket mark in
-`src/components/ui/Logo.tsx` with the official chapter logo from your GDG on Campus brand kit.
+Dark theme. Colors are defined once as Tailwind theme tokens in `src/app/globals.css` (Google Blue `#4285F4`, Red `#EA4335`, Yellow `#FBBC04`, Green `#34A853` on a near-black base). Change `--color-bg`, `--color-surface` and `--color-card` there to adjust the darkness.
+
+Typography is Google Sans via `next/font`. Replace the placeholder bracket mark in `src/components/ui/Logo.tsx` with the official chapter logo from your GDG on Campus brand kit.
 
 ## Theme and animations
 
-- **Dark / light mode**: the sun/moon button in the navbar switches themes and remembers the choice
-  (localStorage). Dark is the default. Both palettes are the `--t-*` variables at the top of
-  `src/app/globals.css`.
-- **Motion** (all vanilla JS in `src/lib/client-scripts.ts`, no extra libraries):
-  - `data-reveal` (`""`, `"left"`, `"right"`, `"zoom"`) fades an element in when it scrolls into view;
-    `data-stagger` on a parent staggers its revealed children.
+- **Dark / light mode**: the sun/moon button in the navbar switches themes and remembers the choice (`localStorage`). Dark is the default. Both palettes are the `--t-*` variables at the top of `src/app/globals.css`.
+- **Motion** (vanilla JS in `src/lib/client-scripts.ts`):
+  - `data-reveal` (`""`, `"left"`, `"right"`, `"zoom"`) fades an element in when it scrolls into view; `data-stagger` on a parent staggers its revealed children.
   - `data-spotlight` adds a cursor-following glow inside an element.
-  - Hero: word-by-word headline entrance, floating logo, parallax on scroll.
+  - The hero has a word-by-word headline entrance, floating logo and parallax on scroll.
   - A Google-colored scroll progress bar sits at the top of the page.
-  - Soft spotlight: a subtle radial glow follows the pointer across the page (`.page-bg-spotlight`).
-  - Cards with `data-tilt="N"` tilt up to N degrees toward the cursor, lift, show a glare and a coloured
-    shadow, and spring back on leave.
+  - A subtle radial glow follows the pointer across the page (`.page-bg-spotlight`).
+  - Cards with `data-tilt="N"` tilt up to N degrees toward the cursor, lift, show a glare and a coloured shadow, and spring back on leave.
 - Everything respects `prefers-reduced-motion`, and the page stays fully readable without JavaScript.
+
+## Planned CTF write-ups CMS
+
+The planned CMS will let authorized cybersecurity team members create and publish CTF write-ups without manually editing the website source code.
+
+The intended setup is:
+
+- **Decap CMS** for the editor interface.
+- **GitHub** as the content backend, storing write-ups in the repository.
+- **Next.js static generation** to render published write-ups into website pages.
+- **Render** to build and deploy the site after CMS changes are committed.
+
+The publishing workflow is intended to be **direct publishing**: authorized members with the required GitHub repository access can publish immediately. No editorial-review workflow is planned at this stage.
+
+CMS integration and authentication are not configured yet. The CMS instructions will be added here after the integration has been implemented and tested.
 
 ## Adding features later
 
-- **Newsletter**: set `features.newsletter = true` in `src/config/features.ts` and point
-  `NewsletterSignup`'s `action` at your provider (Buttondown, Mailchimp, Google Form, Firebase).
-- **Blog**: add `src/app/blog/page.tsx` and `src/app/blog/[slug]/page.tsx`, keep posts in
-  `src/content/blog/`, add a `getPosts()` to `lib/content.ts`, then set `features.blog = true`
-  (the nav link appears automatically).
-- **Member Portal**: add routes under `src/app/portal/`, add auth (Firebase Auth / NextAuth),
-  remove `output: "export"` from `next.config.ts` and deploy to a Node host. Set `features.memberPortal = true`.
-- **Headless CMS**: change the function bodies in `src/lib/content.ts` to fetch from the CMS and
-  return the same types. Components stay untouched.
-- **New section**: create `src/components/sections/MySection.tsx` using `<Section>`, then add it to
-  `src/config/sections.ts`.
+- **Newsletter**: set `features.newsletter = true` in `src/config/features.ts` and point `NewsletterSignup`'s `action` at your provider (Buttondown, Mailchimp, Google Form, Firebase).
+- **Blog**: add `src/app/blog/page.tsx` and `src/app/blog/[slug]/page.tsx`, keep posts in `src/content/blog/`, add a `getPosts()` to `lib/content.ts`, then set `features.blog = true` (the nav link appears automatically).
+- **Member Portal**: add routes under `src/app/portal/`, add authentication (Firebase Auth / NextAuth), remove `output: "export"` from `next.config.ts` and deploy to a Node host. Set `features.memberPortal = true`.
+- **Headless CMS**: the central content access layer is `src/lib/content.ts`; it is intended to keep content-loading logic separate from the page components.
+- **New section**: create a component in `src/components/sections/` using the shared `<Section>` component, then add it to `src/config/sections.ts`.
 
-## Deploying to GitHub Pages
+## Deploying to Render
 
-Build with `npm run build` and publish the `out/` folder (e.g. with the
-`actions/upload-pages-artifact` + `actions/deploy-pages` workflow). If the site is served from a
-sub-path (`username.github.io/repo`), set `basePath: "/repo"` in `next.config.ts`.
+The application is hosted as a **Render Static Site**.
+
+Expected settings for the current repository layout:
+
+| Render setting | Value |
+|---|---|
+| Repository | `https://github.com/dragongirl22/gdg` |
+| Root Directory | `GDG-Landing_page` |
+| Build Command | `npm install && npm run build` |
+| Publish Directory | `out` |
+| Branch | `main` (if this is the branch connected in Render) |
+
+Enable **Auto-Deploy** in the Render service settings to deploy automatically when new commits are pushed to the connected branch.
+
+The live site currently uses the Render-provided address:
+
+https://gdg-9lff.onrender.com
+
+## Using a custom domain later
+
+When the college provides a permanent domain, it can be connected to the existing Render service through Render's custom-domain settings and the DNS records required by Render.
+
+A domain change does not require moving the source code or rebuilding the project in another framework. The GitHub repository, Next.js application and Render deployment can remain as they are. Update any hard-coded canonical URLs, metadata, OAuth callback URLs or other domain-dependent configuration when the permanent domain is introduced.
