@@ -12,7 +12,8 @@
     { "label": "Events", "href": "#events" },
     { "label": "Projects", "href": "#projects" },
     { "label": "Team", "href": "#team" },
-    { "label": "FAQ", "href": "#faq" }
+    { "label": "FAQ", "href": "#faq" },
+    { "label": "CTF Writeups", "href": "https://gdg-ctf-writeups.onrender.com" }
   ],
   "hero": {
     "eyebrow": "Google Developer Groups on Campus",
@@ -34,7 +35,8 @@
           { "label": "Events", "href": "#events" },
           { "label": "Projects", "href": "#projects" },
           { "label": "Team", "href": "#team" },
-          { "label": "FAQ", "href": "#faq" }
+          { "label": "FAQ", "href": "#faq" },
+          { "label": "CTF Writeups", "href": "https://gdg-ctf-writeups.onrender.com" }
         ]
       },
       {
