@@ -6,6 +6,10 @@ import { Button } from "@/components/ui/Button";
 import { Logo } from "@/components/ui/Logo";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 
+// Links to other sites (e.g. the CTF writeups site) open in a new tab.
+const external = (href: string) =>
+  /^https?:\/\//.test(href) ? { target: "_blank", rel: "noopener noreferrer" } : {};
+
 export async function Navbar() {
   const site = await getSite();
   const links = [
@@ -22,7 +26,7 @@ export async function Navbar() {
 
         <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
           {links.map((l) => (
-            <a key={l.href} href={l.href} className="rounded-full px-4 py-2 text-sm text-ink-soft transition-colors hover:bg-overlay/5 hover:text-ink">
+            <a key={l.href} href={l.href} {...external(l.href)} className="rounded-full px-4 py-2 text-sm text-ink-soft transition-colors hover:bg-overlay/5 hover:text-ink">
               {l.label}
             </a>
           ))}
@@ -44,7 +48,7 @@ export async function Navbar() {
             <ul className="flex flex-col">
               {links.map((l) => (
                 <li key={l.href}>
-                  <a href={l.href} className="block border-b border-line py-3.5 text-base text-ink">
+                  <a href={l.href} {...external(l.href)} className="block border-b border-line py-3.5 text-base text-ink">
                     {l.label}
                   </a>
                 </li>
